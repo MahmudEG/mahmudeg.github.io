@@ -1,9 +1,9 @@
 # Mahmud Elgoueri
 
-> Systems and hybrid infrastructure engineer based in Tripoli, Libya. Works across
-> on-premises Windows Server and Active Directory and Microsoft Azure / Entra ID:
-> hybrid identity, Group Policy hardening, Active Directory security, and network
-> segmentation. Publishes reproducible technical labs at mahmudeg.github.io/blog.
+> Systems engineer based in Tripoli, Libya. Works across on-premises Windows Server
+> and Active Directory and Microsoft Azure / Entra ID: hybrid identity, Group Policy,
+> Active Directory security, and networking. Publishes reproducible technical labs
+> and cheat sheets at mahmudeg.github.io.
 
 Personal site (`/`) and technical blog (`/blog/`) for Mahmud Elgoueri. The blog's
 editorial rule is that every post is reproducible: it contains the actual commands,

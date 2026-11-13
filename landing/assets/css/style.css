@@ -74,11 +74,12 @@ code {
 .logo-cursor { animation: blink 1.2s steps(1) infinite; }
 
 .nav__links {
-  display: flex; gap: clamp(12px, 2.2vw, 26px);
+  display: flex; flex-wrap: nowrap; gap: clamp(10px, 1.6vw, 22px);
   margin-left: auto;
   font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+.nav__links a { white-space: nowrap; }
 .nav__links a { color: var(--text-dim); transition: color 0.2s; padding: 6px 2px; }
 .nav__links a:hover { color: var(--accent); }
 .nav__blog-link { color: var(--text) !important; display: inline-flex; align-items: center; gap: 4px; }
@@ -147,7 +148,7 @@ code {
 @keyframes blink { 50% { opacity: 0; } }
 
 .hero__title {
-  font-size: clamp(52px, 11vw, 128px);
+  font-size: clamp(48px, 9vw, 100px);
   font-weight: 900; text-transform: none; letter-spacing: -0.02em;
   display: flex; flex-direction: column; line-height: 0.98;
 }
@@ -459,8 +460,9 @@ code {
 @media (max-width: 1120px) {
   .nav__clock { display: none; }
 }
-@media (max-width: 940px) {
-  /* keep the Blog link and the NOOB/PRO toggle — drop the section anchors */
+@media (max-width: 1080px) {
+  /* keep the Blog link and the NOOB/PRO toggle — drop the section anchors
+     before nine items start wrapping onto a second line */
   .nav__links a:not(.nav__blog-link) { display: none; }
 }
 @media (max-width: 900px) {

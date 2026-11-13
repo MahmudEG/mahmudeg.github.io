@@ -59,7 +59,7 @@
     "[g]  ██║ ╚═╝ ██║██║  ██║██║  ██║██║ ╚═╝ ██║╚██████╔╝██████╔╝[/g]",
     "[g]  ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ ╚═════╝ ╚═════╝[/g]",
     "  [d]────────────────────────────────────────────────────────[/d]",
-    "  [w]Mahmud Elgoueri[/w] [d]//[/d] hybrid microsoft infrastructure engineer",
+    "  [w]Mahmud Elgoueri[/w] [d]//[/d] systems engineer · tripoli, libya",
     "  [d]Windows Server · Active Directory · Azure & Entra ID[/d]",
     ""
   ];
@@ -110,13 +110,13 @@
     "whoami": function () {
       printLines([
         "",
-        "[w]Mahmud Elgoueri[/w] [d]— systems & hybrid infrastructure engineer · Tripoli, Libya[/d]",
+        "[w]Mahmud Elgoueri[/w] [d]— systems engineer · Tripoli, Libya[/d]",
         "",
-        "Telecommunications Engineering background with hands-on enterprise",
-        "infrastructure experience. I design and support hybrid environments",
-        "spanning on-prem Windows Server and Azure / Entra ID, harden AD and",
-        "Group Policy, and deliver network segmentation across switches and",
-        "firewalls. Also at home in Linux, Docker, Prometheus, and Grafana.",
+        "Telecommunications Engineering background, working on environments",
+        "that span on-prem Windows Server and Azure / Entra ID. Day to day",
+        "that means Active Directory and Group Policy, endpoints and network",
+        "devices, and writing down how the pieces fit together. Also at home",
+        "in Linux and Docker, with a home lab for everything else.",
         "",
         "[d]Education:[/d] B.Sc. Electrical & Electronic Eng. (Telecom), University of Tripoli",
         "[d]Languages:[/d] Arabic (native) · English (professional)",
@@ -358,7 +358,7 @@
         "[g]     ███████████[/g]      [d]Host:[/d]   GitHub Pages",
         "[g]     ▀███[/g][w]▄▄▄[/w][g]███▀[/g]      [d]Shell:[/d]  PowerShell 7 [d]+ bash when forced[/d]",
         "[g]       ▀█████▀[/g]        [d]DC:[/d]     never cloned without sysprep",
-        "[g]        ▀▀▀▀▀[/g]         [d]Uptime:[/d] since Dec 2024 · 15 posts",
+        "[g]        ▀▀▀▀▀[/g]         [d]Uptime:[/d] writing here since Dec 2024",
         "                       [d]Theme:[/d]  terminal-green on #1b1b1e",
         ""
       ]);
