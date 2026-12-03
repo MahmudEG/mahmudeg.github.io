@@ -330,6 +330,8 @@ code {
 
 /* ============ ABOUT ============ */
 .about { display: grid; grid-template-columns: 300px 1fr; gap: var(--space-5); align-items: start; }
+/* portrait hidden: single column, no empty gutter */
+.about--no-portrait { grid-template-columns: 1fr; }
 .about__frame {
   position: relative; border: 1px solid rgba(0, 230, 138, 0.4); border-radius: 14px;
   padding: 10px; background: var(--surface); overflow: hidden;
