@@ -74,7 +74,6 @@
     "  [g]skills[/g]          technical skills",
     "  [g]projects[/g]        key projects",
     "  [g]certs[/g]           certifications",
-    "  [g]cv[/g]              download my CV (pdf)",
     "  [g]cheatsheets[/g]     list all cheat sheets",
     "  [g]cheatsheet[/g] [d]<name>[/d] open a cheat sheet",
     "  [g]topics[/g]          what the blog covers (honest sizing)",
@@ -203,6 +202,8 @@
         });
     },
 
+    /* `cv` hidden for now, alongside the Download CV button in the contact
+       section. Uncomment both together to offer the CV again.
     "cv": function () {
       print("[g][+][/g] fetching Mahmud_Elgoueri_CV.pdf …");
       var a = document.createElement("a");
@@ -212,6 +213,7 @@
       a.click();
       a.remove();
     },
+    */
 
     "skills": function () {
       printLines([
@@ -378,7 +380,7 @@
       print("[r]mahmud is not in the sudoers file. This incident will be reported.[/r]");
     },
     "ls": function () {
-      print("[g]whoami[/g]  [g]experience[/g]  [g]skills[/g]  [g]projects[/g]  [g]certs[/g]  [g]cv[/g]  [g]cheatsheets[/g]  [g]topics[/g]  [g]posts[/g]  [g]featured[/g]  [g]ctf[/g]  [g]social[/g]  [g]contact[/g]");
+      print("[g]whoami[/g]  [g]experience[/g]  [g]skills[/g]  [g]projects[/g]  [g]certs[/g]  [g]cheatsheets[/g]  [g]topics[/g]  [g]posts[/g]  [g]featured[/g]  [g]ctf[/g]  [g]social[/g]  [g]contact[/g]");
     },
     "pwd": function () { print("/home/mahmud/landing"); },
     "date": function () { print(new Date().toString()); },
