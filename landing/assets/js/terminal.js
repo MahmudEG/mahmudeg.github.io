@@ -50,19 +50,52 @@
   }
 
   /* ---------- content ---------- */
-  var BANNER = [
-    "",
-    "[g]  ███╗   ███╗ █████╗ ██╗  ██╗███╗   ███╗██╗   ██╗██████╗[/g]",
-    "[g]  ████╗ ████║██╔══██╗██║  ██║████╗ ████║██║   ██║██╔══██╗[/g]",
-    "[g]  ██╔████╔██║███████║███████║██╔████╔██║██║   ██║██║  ██║[/g]",
-    "[g]  ██║╚██╔╝██║██╔══██║██╔══██║██║╚██╔╝██║██║   ██║██║  ██║[/g]",
-    "[g]  ██║ ╚═╝ ██║██║  ██║██║  ██║██║ ╚═╝ ██║╚██████╔╝██████╔╝[/g]",
-    "[g]  ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ ╚═════╝ ╚═════╝[/g]",
-    "  [d]────────────────────────────────────────────────────────[/d]",
-    "  [w]Mahmud Elgoueri[/w] [d]//[/d] systems engineer · tripoli, libya",
-    "  [d]Windows Server · Active Directory · Azure & Entra ID[/d]",
+  var BANNER_ART = [
+    "███╗   ███╗ █████╗ ██╗  ██╗███╗   ███╗██╗   ██╗██████╗",
+    "████╗ ████║██╔══██╗██║  ██║████╗ ████║██║   ██║██╔══██╗",
+    "██╔████╔██║███████║███████║██╔████╔██║██║   ██║██║  ██║",
+    "██║╚██╔╝██║██╔══██║██╔══██║██║╚██╔╝██║██║   ██║██║  ██║",
+    "██║ ╚═╝ ██║██║  ██║██║  ██║██║ ╚═╝ ██║╚██████╔╝██████╔╝",
+    "╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝ ╚═════╝ ╚═════╝"
+  ];
+  var BANNER_TEXT = [
+    "[w]Mahmud Elgoueri[/w] [d]//[/d] systems engineer · tripoli, libya",
+    "[d]Windows Server · Active Directory · Azure & Entra ID[/d]",
     ""
   ];
+  /* The block characters are not in the web font, so as text each device swaps
+     in its own font and the letters drift apart. Drawing them on a fixed grid
+     (cells 1 wide, 2 high) keeps the shape and lets it scale to any screen. */
+  var BOX = {
+    "═": "M0 .75H1M0 1.25H1",
+    "║": "M.3 0V2M.7 0V2",
+    "╗": "M0 .75H.7V2M0 1.25H.3V2",
+    "╔": "M1 .75H.3V2M1 1.25H.7V2",
+    "╝": "M0 1.25H.7V0M0 .75H.3V0",
+    "╚": "M1 1.25H.3V0M1 .75H.7V0"
+  };
+  function bannerSvg() {
+    var cols = Math.max.apply(null, BANNER_ART.map(function (r) { return r.length; }));
+    var blocks = "", lines = "";
+    BANNER_ART.forEach(function (row, y) {
+      row.replace(/█+/g, function (run, x) {
+        blocks += "M" + x + " " + y * 2 + "h" + run.length + "v2h-" + run.length + "z";
+      });
+      row.split("").forEach(function (ch, x) {
+        if (BOX[ch]) lines += '<path transform="translate(' + x + " " + y * 2 + ')" d="' + BOX[ch] + '"/>';
+      });
+    });
+    return '<svg class="term-banner" role="img" aria-label="MAHMUD" viewBox="0 0 ' + cols + " " + BANNER_ART.length * 2 + '">' +
+      '<path fill="currentColor" d="' + blocks + '"/>' +
+      '<g fill="none" stroke="currentColor" stroke-width=".13">' + lines + "</g></svg>";
+  }
+  function printBanner() {
+    var div = document.createElement("div");
+    div.className = "term-banner-wrap";
+    div.innerHTML = bannerSvg();
+    out.appendChild(div);
+    printLines(BANNER_TEXT);
+  }
 
   var HELP = [
     "",
@@ -366,7 +399,7 @@
       ]);
     },
 
-    "banner": function () { printLines(BANNER); },
+    "banner": function () { printBanner(); },
 
     "clear": function () { out.innerHTML = ""; },
 
@@ -453,7 +486,7 @@
     input.focus();
     if (booted) return;
     booted = true;
-    printLines(BANNER);
+    printBanner();
     var boot = [
       "[g][ OK ][/g] mounting /home/mahmud/blog",
       "[g][ OK ][/g] loading certifications … AZ-800 AZ-801 AZ-104 AZ-900 HCIA-Sec",
